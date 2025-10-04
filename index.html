@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Swarnim Shrusti — Festival Finance Dashboard</title>
+  <meta name="description" content="Upload Excel and view society festival finances — charts, leaderboards, per-flat totals."/>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <!-- Circular badge logo SVG -->
+      <div class="logo" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#2f6b3d"/>
+              <stop offset="1" stop-color="#79a36a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#efe7d9" stroke="#2f6b3d" stroke-width="3"/>
+          <circle cx="60" cy="60" r="46" fill="url(#g1)" opacity="0.95"/>
+          <text x="50%" y="52%" text-anchor="middle" font-family="Inter, Arial" font-weight="700" font-size="26" fill="#fff">SS</text>
+          <text x="50%" y="76%" text-anchor="middle" font-family="Inter, Arial" font-weight="600" font-size="8" fill="#fff">Swarnim Shrusti Society</text>
+        </svg>
+      </div>
+      <div>
+        <h1>Swarnim Shrusti — Festival Finance Dashboard</h1>
+        <div class="subtitle">Client-side analytics for society contributions, donations and expenses</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="downloadSummary" class="btn" disabled>Download Summary (.xlsx)</button>
+      <button id="publishGuide" class="btn ghost">Publish Guide</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card upload">
+      <div class="row">
+        <label class="filepicker">
+          <input id="fileInput" type="file" accept=".xlsx,.xls" />
+          <span>Select Excel file (example: Swarnim Shrusti Expense Tracker.xlsx)</span>
+        </label>
+
+        <div class="sheet-select">
+          <label>IN sheet:
+            <select id="inSheetSelect"></select>
+          </label>
+          <label>OUT sheet:
+            <select id="outSheetSelect"></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="row settings">
+        <div class="col">
+          <label>Amount column
+            <select id="amountColumnSelect"></select>
+          </label>
+          <label>Description column
+            <select id="descColumnSelect"></select>
+          </label>
+        </div>
+        <div class="col keywords">
+          <label>Donation keywords
+            <input id="donationKeywords" type="text" placeholder="donation,donate" />
+          </label>
+          <label>Contribution keywords
+            <input id="contribKeywords" type="text" placeholder="contribution,contrib" />
+          </label>
+        </div>
+        <div class="col btncol">
+          <button id="applyCols" class="btn ghost">Parse & Generate</button>
+          <button id="resetBtn" class="btn outline">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="card" style="display:none">
+      <h2>Summary</h2>
+      <div class="grid summary-grid">
+        <div class="stat"><div class="label">Total IN</div><div id="totalIn" class="value">₹0</div></div>
+        <div class="stat"><div class="label">Income (others)</div><div id="totalIncome" class="value">₹0</div></div>
+        <div class="stat"><div class="label">Contributions</div><div id="totalContrib" class="value">₹0</div></div>
+        <div class="stat"><div class="label">Donations</div><div id="totalDonation" class="value">₹0</div></div>
+        <div class="stat wide"><div class="label">Total OUT (Expenses)</div><div id="totalOut" class="value">₹0</div></div>
+        <div class="stat wide balance"><div class="label">Balance</div><div id="balance" class="value">₹0</div></div>
+      </div>
+
+      <div class="charts">
+        <div class="chart card">
+          <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart card">
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+
+      <div class="more-charts">
+        <div class="chart card"><h3>Monthly Income vs Expenses</h3><canvas id="monthlyChart"></canvas></div>
+        <div class="chart card"><h3>Cumulative Balance</h3><canvas id="balanceChart"></canvas></div>
+      </div>
+
+      <div class="extra">
+        <div class="card leaderboard">
+          <h3>Top Contributors</h3>
+          <ol id="topContribList"></ol>
+        </div>
+        <div class="card perflat">
+          <h3>Per-Flat Totals (sortable)</h3>
+          <div style="overflow:auto;max-height:280px"><table id="perFlatTable"><thead></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="raw" class="card" style="display:none">
+      <h3>Parsed rows (sample)</h3>
+      <div style="overflow:auto;max-height:300px"><table id="rowsTable"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <footer class="footnote card">
+      <small>All processing happens in your browser — your file never leaves your computer. For best results keep standard column names like <code>Amount</code>, <code>Description</code>, <code>Date</code>, <code>From</code>, <code>Flat#</code> or use the selector to map columns.</small>
+    </footer>
+  </main>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
